@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter</title>
+    <meta name="description" content="A comprehensive Unit Converter web application.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23818cf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4'/></svg>">
+    <style>
+        body { background-color: #111827; color: #f3f4f6; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans mb-0 mt-0">
+    
+    <!-- Unified Header -->
+    <header class="w-full bg-gray-900 border-b border-gray-800 shadow-sm py-3 px-4 md:px-6 flex justify-between items-center fixed top-0 left-0 right-0 z-50">
+        <div class="flex items-center gap-3 md:gap-4">
+            <div class="p-2 bg-indigo-500/10 rounded-lg text-indigo-400 flex-shrink-0">
+                <svg class="w-6 h-6 md:w-8 md:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-lg md:text-2xl font-bold text-gray-100 tracking-tight">Unit Converter</h1>
+                <p class="text-[9px] md:text-xs text-indigo-400 uppercase tracking-widest font-bold mt-0.5">Accurate • Real-Time • Fast</p>
+            </div>
+        </div>
+        <a href="https://buymeacoffee.com/nadinadamsana" target="_blank" class="flex items-center justify-center gap-2 px-3 py-1.5 md:px-4 md:py-2 bg-[#FFDD00] text-gray-900 font-bold text-xs md:text-sm rounded-lg shadow hover:bg-[#FFEA00] transition active:scale-95 flex-shrink-0">
+            ☕ <span class="hidden sm:inline">Buy me a coffee</span>
+        </a>
+    </header>
+
+    <div class="flex flex-col min-h-screen pt-24 md:pt-28 pb-8 items-center w-full">
+        
+        <div class="mb-6 w-full flex justify-center px-4">
+            <!-- Top Ad Slot -->
+            <div class="bg-gray-800 border border-gray-700 text-gray-500 w-full max-w-[728px] h-[90px] flex items-center justify-center rounded uppercase text-sm font-semibold tracking-wider overflow-hidden">
+                Advertisement
+            </div>
+        </div>
+
+        <main class="flex-grow flex flex-col items-center justify-start w-full max-w-4xl px-4 md:px-8">
+            <div class="bg-gray-800 w-full rounded-2xl shadow-xl border border-gray-700 overflow-hidden mb-8">
+                <div class="p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Input Section -->
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2">Category</label>
+                            <select id="categorySelect" class="w-full p-3 rounded-lg border border-gray-600 bg-gray-900 text-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                                <option value="length">Length</option>
+                                <option value="weight">Weight</option>
+                                <option value="temperature">Temperature</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2">From</label>
+                            <div class="flex flex-col gap-2">
+                                <input type="number" id="inputValue" value="1" step="any" class="w-full p-3 text-lg font-medium rounded-lg border border-gray-600 bg-gray-900 text-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all">
+                                <select id="fromUnitSelect" class="w-full p-3 rounded-lg border border-gray-600 bg-gray-900 text-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Section -->
+                    <div class="space-y-6">
+                        <div class="hidden md:block h-[68px]"></div> <!-- Spacer to align -->
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-300 mb-2">To</label>
+                            <div class="flex flex-col gap-2">
+                                <input type="text" id="outputValue" readonly class="w-full p-3 text-lg font-medium text-white bg-indigo-900/50 rounded-lg border border-indigo-500/50 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <select id="toUnitSelect" class="w-full p-3 rounded-lg border border-gray-600 bg-gray-900 text-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all">
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <div class="bg-gray-900 border-t border-gray-700 p-4 text-center">
+                    <p id="equationDisplay" class="text-sm font-medium text-gray-400">1 m = 1 m</p>
+                </div>
+            </div>
+            
+            <div class="mb-4 w-full flex justify-center">
+                <!-- Bottom Ad Slot -->
+                <div class="bg-gray-800 border border-gray-700 text-gray-500 w-full max-w-[728px] h-[90px] flex items-center justify-center rounded uppercase text-sm font-semibold tracking-wider overflow-hidden">
+                    Advertisement
+                </div>
+            </div>
+        </main>
+
+        <footer class="mt-auto text-center border-t border-gray-800 pt-6 w-full px-4">
+            <p class="text-gray-500 text-xs md:text-sm">Developed by <a href="https://nadinadamsana.com.lk" class="text-indigo-400 hover:text-indigo-300 font-semibold" target="_blank">Nadina Damsana</a></p>
+        </footer>
+    </div>
+
+    <script>
+        const units = {
+            length: [
+                { id: 'm', name: 'Meter (m)' },
+                { id: 'km', name: 'Kilometer (km)' },
+                { id: 'ft', name: 'Foot (ft)' },
+                { id: 'inch', name: 'Inch (inch)' }
+            ],
+            weight: [
+                { id: 'kg', name: 'Kilogram (kg)' },
+                { id: 'g', name: 'Gram (g)' },
+                { id: 'lb', name: 'Pound (lb)' }
+            ],
+            temperature: [
+                { id: 'c', name: 'Celsius (°C)' },
+                { id: 'f', name: 'Fahrenheit (°F)' }
+            ]
+        };
+
+        const conversions = {
+            length: { m: 1, km: 1000, ft: 0.3048, inch: 0.0254 },
+            weight: { kg: 1, g: 0.001, lb: 0.45359237 }
+        };
+
+        const categorySelect = document.getElementById('categorySelect');
+        const fromUnitSelect = document.getElementById('fromUnitSelect');
+        const toUnitSelect = document.getElementById('toUnitSelect');
+        const inputValue = document.getElementById('inputValue');
+        const outputValue = document.getElementById('outputValue');
+        const equationDisplay = document.getElementById('equationDisplay');
+
+        function populateUnits() {
+            const category = categorySelect.value;
+            const currentUnits = units[category];
+            fromUnitSelect.innerHTML = '';
+            toUnitSelect.innerHTML = '';
+            currentUnits.forEach(u => {
+                fromUnitSelect.add(new Option(u.name, u.id));
+                toUnitSelect.add(new Option(u.name, u.id));
+            });
+            if (currentUnits.length > 1) {
+                toUnitSelect.selectedIndex = 1;
+            }
+            convert();
+        }
+
+        function formatNumber(num) {
+            return parseFloat(num.toPrecision(10)).toString();
+        }
+
+        function convert() {
+            const cat = categorySelect.value;
+            const from = fromUnitSelect.value;
+            const to = toUnitSelect.value;
+            const val = parseFloat(inputValue.value);
+            
+            if (isNaN(val)) {
+                outputValue.value = '';
+                equationDisplay.textContent = '-';
+                return;
+            }
+
+            let result = 0;
+            if (cat === 'temperature') {
+                if (from === 'c' && to === 'f') {
+                    result = (val * 9/5) + 32;
+                } else if (from === 'f' && to === 'c') {
+                    result = (val - 32) * 5/9;
+                } else {
+                    result = val;
+                }
+            } else {
+                const inBase = val * conversions[cat][from];
+                result = inBase / conversions[cat][to];
+            }
+
+            outputValue.value = formatNumber(result);
+            equationDisplay.textContent = `${val} ${from} = ${formatNumber(result)} ${to}`;
+        }
+
+        categorySelect.addEventListener('change', populateUnits);
+        fromUnitSelect.addEventListener('change', convert);
+        toUnitSelect.addEventListener('change', convert);
+        inputValue.addEventListener('input', convert);
+
+        populateUnits();
+    </script>
+</body>
+</html>
